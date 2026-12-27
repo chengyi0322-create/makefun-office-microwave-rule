@@ -1,6 +1,6 @@
 """Write one polite rule for a shared office microwave."""
 
-import os
+from pathlib import Path
 
 RULE = (
     "With heartfelt thanks: please cover your food, wipe every splatter, "
@@ -9,17 +9,16 @@ RULE = (
 )
 
 
+def write_rule(directory: Path) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "entry.txt").write_text(RULE + "\n", encoding="utf-8")
+
+
 def main() -> None:
-    output_dir = "/output"
     try:
-        os.makedirs(output_dir, exist_ok=True)
-        path = os.path.join(output_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as handle:
-            handle.write(RULE + "\n")
+        write_rule(Path("/output"))
     except OSError:
-        os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as handle:
-            handle.write(RULE + "\n")
+        write_rule(Path("output"))
 
 
 if __name__ == "__main__":
